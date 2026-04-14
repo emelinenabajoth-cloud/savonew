@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savonéw — Savonnerie Artisanale Guadeloupe</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --cream:#F7F2EA;--white:#FFFFFF;--ink:#1C1714;--bark:#5A3A1A;
+  --gold:#C8943A;--gold-lt:#E8C47A;--muted:#8A7A6A;--line:rgba(28,23,20,0.1);
+  /* Couleurs savons classiques */
+  --curcuma:#D4A820;--charbon:#2A2A2A;--lavande:#8B6B9E;--cafe:#6B3A1A;
+  --chevre:#C8D4B0;--rhassoul:#8B6B3A;
+  /* Couleurs Gwadloup */
+  --mango:#C8783A;--grose:#A83248;--coco:#4A7A50;--banane:#9A8230;--papaye:#B84E28;
+}
+body{background:var(--cream);color:var(--ink);font-family:'Montserrat',sans-serif;font-weight:300;font-size:15px;line-height:1.7;overflow-x:hidden}
+
+/* ══ NAV ══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(247,242,234,0.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:72px}
+.nav-logo{text-decoration:none;display:flex;align-items:center}
+.nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:0.08em;color:var(--ink);line-height:1}
+.nav-logo-text em{font-style:italic;color:var(--gold)}
+.nav-logo-sub{font-size:0.48rem;letter-spacing:0.45em;text-transform:uppercase;color:var(--muted);display:block;margin-top:1px;font-family:'Montserrat',sans-serif;font-weight:300}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:0.58rem;letter-spacing:0.35em;text-transform:uppercase;text-decoration:none;color:var(--ink);font-weight:400;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-cart{font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--ink);font-weight:400;cursor:pointer;display:flex;align-items:center;gap:8px;background:none;border:none;font-family:'Montserrat',sans-serif;transition:color .2s}
+.nav-cart:hover{color:var(--gold)}
+.cart-count{background:var(--gold);color:white;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:.52rem;font-weight:500}
+
+/* ══ HERO ══ */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:130px 40px 90px;position:relative;overflow:hidden;background:var(--cream)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.055}
+.hero-eyebrow{font-size:.58rem;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);font-weight:400;margin-bottom:36px;animation:up 1s ease both}
+
+/* LOGO HERO — style premier fichier : grand, aéré, serif pur */
+.hero-logo{margin-bottom:28px;animation:up 1s .1s ease both}
+.logo-savon{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,10vw,8.5rem);font-weight:300;letter-spacing:.12em;color:var(--ink);line-height:1;display:block}
+.logo-ew{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,10vw,8.5rem);font-weight:300;font-style:italic;letter-spacing:.12em;color:var(--gold);line-height:1}
+.logo-line{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:12px 0 14px;opacity:.5}
+.logo-sub{font-family:'Montserrat',sans-serif;font-size:.6rem;letter-spacing:.55em;text-transform:uppercase;color:var(--muted);font-weight:200}
+
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2.2vw,1.35rem);font-weight:300;font-style:italic;color:var(--muted);max-width:520px;line-height:1.8;animation:up 1s .2s ease both}
+.hero-cta-group{display:flex;gap:14px;margin-top:46px;animation:up 1s .3s ease both;flex-wrap:wrap;justify-content:center}
+.btn-primary{font-family:'Montserrat',sans-serif;font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;font-weight:400;background:var(--ink);color:var(--cream);border:none;padding:15px 34px;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s}
+.btn-primary:hover{background:var(--bark)}
+.btn-outline{font-family:'Montserrat',sans-serif;font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;font-weight:400;background:transparent;color:var(--ink);border:1px solid var(--ink);padding:15px 34px;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s}
+.btn-outline:hover{background:var(--ink);color:var(--cream)}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;animation:up 1s .5s ease both}
+.hero-scroll span{font-size:.48rem;letter-spacing:.4em;text-transform:uppercase;color:var(--muted)}
+.scroll-bar{width:1px;height:36px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollAnim 2s ease-in-out infinite}
+
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scrollAnim{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.4;transform:scaleY(.6)}}
+
+/* ══ TICKER ══ */
+.ticker{background:var(--ink);overflow:hidden;padding:11px 0;white-space:nowrap}
+.ticker-track{display:inline-flex;animation:ticker 30s linear infinite}
+.ticker-item{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;padding:0 40px;color:rgba(247,242,234,.6)}
+.ticker-item span{color:var(--gold-lt);margin:0 12px}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══ SECTIONS ══ */
+.section{padding:90px 48px;max-width:1200px;margin:0 auto}
+.s-eyebrow{font-size:.55rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);font-weight:400;margin-bottom:14px}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;line-height:1.15;color:var(--ink);margin-bottom:18px}
+.s-title em{font-style:italic;color:var(--gold)}
+.s-body{font-size:.8rem;color:var(--muted);max-width:560px;line-height:1.95}
+
+/* ══ COLLECTION TABS ══ */
+.collection-tabs{display:flex;gap:0;margin-bottom:0;border-bottom:1px solid var(--line);max-width:1200px;margin:0 48px;overflow-x:auto}
+.tab-btn{font-family:'Montserrat',sans-serif;font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;font-weight:400;padding:14px 28px;background:none;border:none;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:all .2s;flex-shrink:0}
+.tab-btn.active{color:var(--ink);border-bottom-color:var(--gold)}
+.tab-btn:hover{color:var(--ink)}
+
+/* ══ PRODUCTS GRID ══ */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px;background:var(--line)}
+.product-card{background:var(--white);display:flex;flex-direction:column;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease;position:relative;overflow:hidden}
+.product-card:hover{transform:translateY(-4px);z-index:2;box-shadow:0 16px 50px rgba(28,23,20,.1)}
+.product-visual{height:240px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-bar{position:absolute;top:0;left:0;right:0;height:4px}
+.product-emoji{font-size:4.5rem;transition:transform .4s ease;user-select:none}
+.product-card:hover .product-emoji{transform:scale(1.1) rotate(4deg)}
+.product-badge{position:absolute;top:18px;right:18px;font-size:.48rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;padding:4px 9px;background:var(--ink);color:var(--cream)}
+.product-collection-tag{position:absolute;bottom:14px;left:14px;font-size:.45rem;letter-spacing:.2em;text-transform:uppercase;padding:3px 8px;font-weight:500;border:1px solid rgba(28,23,20,.2);background:rgba(255,255,255,.8);color:var(--muted)}
+.product-info{padding:24px 24px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;flex:1}
+.product-num{font-size:.5rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-weight:400;margin-bottom:7px}
+.product-name{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:400;line-height:1.25;color:var(--ink);margin-bottom:5px}
+.product-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.8rem;color:var(--muted);margin-bottom:16px;line-height:1.5}
+.product-keywords{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px}
+.kw{font-size:.47rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--line);color:var(--muted);font-weight:400}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.product-price{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--ink)}
+.product-price small{font-family:'Montserrat',sans-serif;font-size:.5rem;letter-spacing:.12em;color:var(--muted);font-weight:300}
+.btn-add{font-family:'Montserrat',sans-serif;font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400;background:var(--ink);color:var(--cream);border:none;padding:10px 16px;cursor:pointer;transition:background .2s}
+.btn-add:hover{background:var(--gold)}
+
+/* ══ MODAL ══ */
+.overlay{position:fixed;inset:0;background:rgba(28,23,20,.65);z-index:200;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:40px 20px;backdrop-filter:blur(4px)}
+.overlay.open{display:flex}
+.modal{background:var(--white);max-width:860px;width:100%;margin:auto;position:relative;animation:modalIn .35s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:18px;right:22px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--ink);z-index:10;transition:color .2s;line-height:1}
+.modal-close:hover{color:var(--gold)}
+.modal-top-bar{height:5px;width:100%}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr}
+.modal-visual{display:flex;align-items:center;justify-content:center;min-height:340px;font-size:7rem;background:var(--cream)}
+.modal-content{padding:44px 40px;overflow-y:auto;max-height:82vh}
+.modal-num{font-size:.5rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.modal-name{font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:400;line-height:1.2;margin-bottom:6px}
+.modal-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);font-size:.88rem;margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.modal-st{font-size:.52rem;letter-spacing:.4em;text-transform:uppercase;font-weight:500;color:var(--gold);margin-bottom:9px;margin-top:22px}
+.modal-text{font-size:.76rem;color:var(--muted);line-height:1.9;margin-bottom:6px}
+.modal-ing-list{list-style:none;margin-bottom:6px}
+.modal-ing-list li{font-size:.72rem;color:var(--ink);padding:5px 0;border-bottom:1px dotted var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.modal-ing-list li span{font-size:.62rem;color:var(--muted)}
+.allergen-box{background:#FFF8F0;border-left:3px solid var(--gold);padding:13px 15px;margin:14px 0;font-size:.7rem;color:var(--bark);line-height:1.7}
+.allergen-box strong{display:block;font-size:.57rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.usage-steps{list-style:none;counter-reset:us}
+.usage-steps li{counter-increment:us;display:flex;gap:12px;font-size:.73rem;color:var(--muted);line-height:1.7;margin-bottom:9px}
+.usage-steps li::before{content:counter(us);flex-shrink:0;width:20px;height:20px;background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:.58rem;margin-top:2px}
+.modal-price-row{display:flex;align-items:center;justify-content:space-between;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.modal-price{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:400}
+.modal-price small{font-family:'Montserrat',sans-serif;font-size:.52rem;letter-spacing:.1em;color:var(--muted);display:block}
+
+/* ══ VALEURS ══ */
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:56px}
+.value-card{background:var(--white);padding:44px 32px;transition:background .3s}
+.value-card:hover{background:var(--cream)}
+.value-icon{font-size:1.7rem;margin-bottom:18px;display:block}
+.value-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;margin-bottom:11px;color:var(--ink)}
+.value-text{font-size:.72rem;color:var(--muted);line-height:1.85}
+
+/* ══ HISTOIRE ══ */
+.histoire-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;padding:90px 48px;max-width:1200px;margin:0 auto}
+.histoire-visual{background:var(--cream);height:460px;display:flex;align-items:center;justify-content:center;font-size:5.5rem;position:relative;overflow:hidden}
+.histoire-visual::after{content:'';position:absolute;bottom:0;right:0;width:55%;height:4px;background:var(--gold)}
+
+/* ══ PROCESSUS ══ */
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:56px}
+.process-step{background:var(--cream);padding:36px 24px;position:relative}
+.process-step::after{content:attr(data-num);position:absolute;top:24px;right:20px;font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;color:rgba(28,23,20,.05);line-height:1}
+.ps-icon{font-size:1.5rem;margin-bottom:16px;display:block}
+.ps-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:400;margin-bottom:9px}
+.ps-text{font-size:.7rem;color:var(--muted);line-height:1.85}
+
+/* ══ AVIS ══ */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.review-card{background:var(--white);padding:30px 26px;border-bottom:3px solid var(--gold)}
+.review-stars{color:var(--gold);font-size:.78rem;letter-spacing:4px;margin-bottom:14px}
+.review-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.97rem;line-height:1.7;color:var(--ink);margin-bottom:18px}
+.review-author{font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+
+/* ══ NEWSLETTER ══ */
+.newsletter{background:var(--ink);padding:75px 48px;text-align:center}
+.newsletter h2{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--cream);margin-bottom:11px}
+.newsletter p{font-size:.73rem;color:rgba(247,242,234,.5);margin-bottom:34px;letter-spacing:.05em}
+.newsletter-form{display:flex;gap:0;max-width:440px;margin:0 auto}
+.newsletter-form input{flex:1;font-family:'Montserrat',sans-serif;font-size:.7rem;padding:15px 18px;border:1px solid rgba(247,242,234,.2);background:rgba(247,242,234,.05);color:var(--cream);outline:none}
+.newsletter-form input::placeholder{color:rgba(247,242,234,.3)}
+.newsletter-form button{font-family:'Montserrat',sans-serif;font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;background:var(--gold);color:var(--cream);border:none;padding:15px 22px;cursor:pointer;font-weight:400;transition:background .2s}
+.newsletter-form button:hover{background:var(--gold-lt);color:var(--ink)}
+
+/* ══ FOOTER ══ */
+footer{background:var(--ink);border-top:1px solid rgba(247,242,234,.08);padding:55px 48px 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:44px}
+.footer-brand{display:flex;flex-direction:column;gap:4px}
+.footer-brand-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:var(--cream)}
+.footer-brand-name em{font-style:italic;color:var(--gold)}
+.footer-brand-sub{font-size:.5rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(247,242,234,.3);font-family:'Montserrat',sans-serif}
+.footer-desc{font-size:.68rem;color:rgba(247,242,234,.38);line-height:1.9;max-width:230px;margin-top:14px}
+.footer-col-title{font-size:.53rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);font-weight:400;margin-bottom:16px}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:9px}
+.footer-links a{font-size:.7rem;color:rgba(247,242,234,.45);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--cream)}
+.footer-bottom{border-top:1px solid rgba(247,242,234,.08);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:.56rem;color:rgba(247,242,234,.22);letter-spacing:.1em}
+.footer-legal{display:flex;gap:22px}
+.footer-legal a{font-size:.56rem;color:rgba(247,242,234,.22);text-decoration:none}
+.footer-legal a:hover{color:rgba(247,242,234,.45)}
+
+/* ══ PANIER ══ */
+.cart-sidebar{position:fixed;top:0;right:0;width:380px;height:100vh;background:var(--white);z-index:300;transform:translateX(100%);transition:transform .4s ease;display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(28,23,20,.1)}
+.cart-sidebar.open{transform:translateX(0)}
+.cart-overlay-bg{position:fixed;inset:0;background:rgba(28,23,20,.4);z-index:299;display:none;backdrop-filter:blur(2px)}
+.cart-overlay-bg.open{display:block}
+.cart-header{padding:26px 26px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.cart-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400}
+.cart-close{background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--ink)}
+.cart-items{flex:1;overflow-y:auto;padding:18px 26px}
+.cart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:11px;color:var(--muted);font-size:.72rem;letter-spacing:.1em}
+.cart-empty-icon{font-size:2.2rem}
+.cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.cart-item-emoji{font-size:1.8rem;flex-shrink:0}
+.cart-item-info{flex:1}
+.cart-item-name{font-family:'Cormorant Garamond',serif;font-size:.97rem;margin-bottom:2px}
+.cart-item-price{font-size:.67rem;color:var(--muted)}
+.cart-item-qty{display:flex;align-items:center;gap:9px;margin-top:7px}
+.qty-btn{width:22px;height:22px;background:var(--cream);border:1px solid var(--line);cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.qty-btn:hover{background:var(--ink);color:var(--cream)}
+.qty-num{font-size:.78rem;min-width:18px;text-align:center}
+.cart-item-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.75rem;padding:3px}
+.cart-footer{padding:18px 26px 26px;border-top:1px solid var(--line)}
+.cart-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.cart-total-label{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.cart-total-amount{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:400}
+.btn-checkout{width:100%;font-family:'Montserrat',sans-serif;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;font-weight:400;background:var(--ink);color:var(--cream);border:none;padding:17px;cursor:pointer;transition:background .2s}
+.btn-checkout:hover{background:var(--gold)}
+.cart-note{font-size:.55rem;text-align:center;color:var(--muted);margin-top:10px;letter-spacing:.05em}
+
+/* ══ NOTIF ══ */
+.notif{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--cream);padding:13px 26px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;z-index:400;transition:transform .4s ease;white-space:nowrap;pointer-events:none}
+.notif.show{transform:translateX(-50%) translateY(0)}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:900px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .section{padding:60px 22px}
+  .values-grid,.process-steps{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .histoire-grid{grid-template-columns:1fr;gap:36px;padding:60px 22px}
+  .modal-grid{grid-template-columns:1fr}
+  .modal-visual{min-height:180px;font-size:5rem}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cart-sidebar{width:100%}
+  .collection-tabs{margin:0 22px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#accueil" class="nav-logo">
+    <div>
+      <span class="nav-logo-text">SAVON<em>éw</em></span>
+      <span class="nav-logo-sub">Savonnerie · Guadeloupe</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#boutique">Boutique</a></li>
+    <li><a href="#histoire">Histoire</a></li>
+    <li><a href="#processus">Fabrication</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-cart" onclick="toggleCart()">
+      Panier <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="accueil">
+  <svg class="hero-bg" viewBox="0 0 1400 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M-40 600 Q200 350 450 500 Q700 650 950 400 Q1200 150 1450 500" stroke="#4A7A50" stroke-width="1.5" fill="none"/>
+    <path d="M-40 700 Q250 500 500 600 Q750 700 1000 500 Q1250 300 1450 650" stroke="#4A7A50" stroke-width="1" fill="none"/>
+    <ellipse cx="150" cy="300" rx="110" ry="55" transform="rotate(-35 150 300)" stroke="#C8943A" stroke-width="1.5" fill="none"/>
+    <ellipse cx="1100" cy="600" rx="90" ry="45" transform="rotate(25 1100 600)" stroke="#A83248" stroke-width="1.2" fill="none"/>
+    <path d="M600 50 Q650 0 720 40 Q790 80 720 130 Q650 170 600 50Z" stroke="#4A7A50" stroke-width="1.5" fill="none"/>
+    <path d="M80 140 Q120 70 175 95 Q230 120 195 175 Q155 215 80 140Z" stroke="#C8943A" stroke-width="1.2" fill="none"/>
+    <path d="M1200 200 Q1270 120 1340 170 Q1375 220 1310 260 Q1240 295 1200 200Z" stroke="#4A7A50" stroke-width="1.2" fill="none"/>
+    <circle cx="300" cy="800" r="60" stroke="#C8943A" stroke-width="1" fill="none"/>
+    <circle cx="1100" cy="100" r="45" stroke="#4A7A50" stroke-width="1" fill="none"/>
+  </svg>
+
+  <p class="hero-eyebrow">Savonnerie Artisanale · Guadeloupe</p>
+
+  <!-- LOGO GRAND STYLE PREMIER FICHIER -->
+  <div class="hero-logo">
+    <div style="display:inline-block;text-align:center">
+      <span style="display:block">
+        <span class="logo-savon" style="display:inline">SAVON</span><span class="logo-ew">éw</span>
+      </span>
+      <div class="logo-line"></div>
+      <span class="logo-sub">Savonnerie Artisanale · Guadeloupe</span>
+    </div>
+  </div>
+
+  <p class="hero-tagline">
+    Onze créations nées des jardins créoles et des forêts tropicales —<br>
+    fruits, argiles, plantes et huiles de Guadeloupe et d'ailleurs.
+  </p>
+  <div class="hero-cta-group">
+    <a href="#boutique" class="btn-primary">Découvrir la collection</a>
+    <a href="#histoire" class="btn-outline">Notre histoire</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Défiler</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">Saponification à froid <span>✦</span></span>
+    <span class="ticker-item">11 savons artisanaux <span>✦</span></span>
+    <span class="ticker-item">Sans conservateurs <span>✦</span></span>
+    <span class="ticker-item">Ingrédients locaux Guadeloupe <span>✦</span></span>
+    <span class="ticker-item">Zéro huile de palme <span>✦</span></span>
+    <span class="ticker-item">Glycérine naturelle <span>✦</span></span>
+    <span class="ticker-item">Cure 4 à 6 semaines <span>✦</span></span>
+    <span class="ticker-item">Fabriqué à la main <span>✦</span></span>
+    <span class="ticker-item">Saponification à froid <span>✦</span></span>
+    <span class="ticker-item">11 savons artisanaux <span>✦</span></span>
+    <span class="ticker-item">Sans conservateurs <span>✦</span></span>
+    <span class="ticker-item">Ingrédients locaux Guadeloupe <span>✦</span></span>
+    <span class="ticker-item">Zéro huile de palme <span>✦</span></span>
+    <span class="ticker-item">Glycérine naturelle <span>✦</span></span>
+    <span class="ticker-item">Cure 4 à 6 semaines <span>✦</span></span>
+    <span class="ticker-item">Fabriqué à la main <span>✦</span></span>
+  </div>
+</div>
+
+<!-- ══ VALEURS ══ -->
+<section class="section" id="valeurs">
+  <p class="s-eyebrow">Nos engagements</p>
+  <h2 class="s-title">Fait avec <em>intention</em>, offert avec soin.</h2>
+  <div class="values-grid">
+    <div class="value-card"><span class="value-icon">🌿</span><h3 class="value-title">100 % Naturel</h3><p class="value-text">Huiles végétales, fruits, plantes et argiles — aucun conservateur artificiel, aucune huile de palme, aucun parfum de synthèse.</p></div>
+    <div class="value-card"><span class="value-icon">⚗️</span><h3 class="value-title">Saponification à Froid</h3><p class="value-text">La méthode SAF préserve l'intégralité des propriétés des huiles et produit naturellement de la glycérine — un humectant précieux pour la peau.</p></div>
+    <div class="value-card"><span class="value-icon">🇬🇵</span><h3 class="value-title">Terroir Guadeloupéen</h3><p class="value-text">Mangue Julie, groseille-pays, coco pressé local, vétiver des Antilles — nos actifs viennent directement des jardins et producteurs de l'île.</p></div>
+  </div>
+</section>
+
+<!-- ══ BOUTIQUE ══ -->
+<section id="boutique" style="background:var(--cream);padding:90px 0">
+  <div style="max-width:1200px;margin:0 auto;padding:0 48px 40px">
+    <p class="s-eyebrow">Nos collections</p>
+    <h2 class="s-title">11 savons <em>artisanaux</em></h2>
+  </div>
+
+  <!-- TABS COLLECTIONS -->
+  <div class="collection-tabs">
+    <button class="tab-btn active" onclick="filterProducts('all',this)">Tous (11)</button>
+    <button class="tab-btn" onclick="filterProducts('classique',this)">Collection Classique (6)</button>
+    <button class="tab-btn" onclick="filterProducts('gwadloup',this)">Collection Gwadloup (5)</button>
+  </div>
+
+  <div style="max-width:1200px;margin:0 auto;padding:2px 48px 0">
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- ══ HISTOIRE ══ -->
+<section id="histoire" style="background:var(--white)">
+  <div class="histoire-grid">
+    <div class="histoire-visual">🌺</div>
+    <div>
+      <p class="s-eyebrow">Notre histoire</p>
+      <h2 class="s-title">De la terre<br>créole au <em>savon</em></h2>
+      <p class="s-body" style="max-width:100%;margin-bottom:16px">Savonéw est née d'une conviction simple : les richesses de la Guadeloupe méritent d'être transformées en soins d'exception. Mangues tombées du jardin, feuilles d'aloès sauvage, cocos fraîchement pressés, groseilles-pays gorgées de vitamine C…</p>
+      <p class="s-body" style="max-width:100%;margin-bottom:24px">Chaque savon est fabriqué à la main, en petite quantité, selon la méthode de saponification à froid. La soude caustique est entièrement neutralisée : il ne reste que des corps gras saponifiés et de la glycérine naturelle bienfaisante.</p>
+      <a href="#boutique" class="btn-primary" style="display:inline-block">Voir les savons</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROCESSUS ══ -->
+<section id="processus" style="background:var(--cream)">
+  <div class="section" style="max-width:1200px">
+    <p class="s-eyebrow">Fabrication</p>
+    <h2 class="s-title">Du fruit au <em>savon</em></h2>
+    <div class="process-steps">
+      <div class="process-step" data-num="01"><span class="ps-icon">🌴</span><h3 class="ps-title">Cueillette locale</h3><p class="ps-text">Fruits, plantes et huiles sourcés directement auprès de producteurs guadeloupéens. Rien de superflu, tout est frais et traçable.</p></div>
+      <div class="process-step" data-num="02"><span class="ps-icon">⚗️</span><h3 class="ps-title">Saponification</h3><p class="ps-text">NaOH dissous dans un liquide froid. Huiles et lessive mélangées à basse température pour préserver tous les actifs végétaux.</p></div>
+      <div class="process-step" data-num="03"><span class="ps-icon">🧱</span><h3 class="ps-title">Moulage & Coupe</h3><p class="ps-text">La pâte est coulée en moule, repose 48 h, démoulée et découpée en barres individuelles à la main.</p></div>
+      <div class="process-step" data-num="04"><span class="ps-icon">🗓️</span><h3 class="ps-title">Cure 4–6 semaines</h3><p class="ps-text">Sur claies ventilées. La cure finalise la saponification, durcit le savon et développe ses qualités lavantes et bienfaisantes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AVIS ══ -->
+<section class="section" id="avis" style="max-width:1200px;background:var(--white);padding:90px 48px">
+  <p class="s-eyebrow">Témoignages</p>
+  <h2 class="s-title">Ce qu'ils en <em>disent</em></h2>
+  <div class="reviews-grid">
+    <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">« Le Curcuma & Miel a atténué mes taches de grossesse en quelques semaines. Une texture et un parfum exceptionnels. »</p><p class="review-author">Nadège P. — Pointe-à-Pitre</p></div>
+    <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">« Ma peau est sensible et le savon Lavande & Avoine est le seul que je supporte. Fini les démangeaisons ! »</p><p class="review-author">Jean-Luc M. — Basse-Terre</p></div>
+    <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">« Le Marc de Café est incroyable sous la douche. Peau lisse comme après un soin en spa. Je recommande sans hésiter. »</p><p class="review-author">Christelle B. — Paris (originaire de Gwada)</p></div>
+  </div>
+</section>
+
+<!-- ══ NEWSLETTER ══ -->
+<div class="newsletter" id="contact">
+  <h2>Rejoignez l'univers Savonéw</h2>
+  <p>Recettes exclusives, nouveaux savons, offres réservées aux abonnés.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Votre adresse e-mail"/>
+    <button onclick="subscribeNewsletter(this)">S'abonner</button>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div>
+        <span class="footer-brand-name">SAVON<em>éw</em></span><br>
+        <span class="footer-brand-sub">Savonnerie Artisanale · Guadeloupe</span>
+      </div>
+      <p class="footer-desc">Savonnerie artisanale guadeloupéenne. Saponification à froid, ingrédients locaux, sans compromis sur la qualité.</p>
+    </div>
+    <div><p class="footer-col-title">Boutique</p><ul class="footer-links"><li><a href="#boutique">Tous les savons</a></li><li><a href="#boutique">Collection Classique</a></li><li><a href="#boutique">Collection Gwadloup</a></li><li><a href="#boutique">Coffrets cadeaux</a></li></ul></div>
+    <div><p class="footer-col-title">Infos</p><ul class="footer-links"><li><a href="#histoire">Notre histoire</a></li><li><a href="#processus">Fabrication</a></li><li><a href="#">Livraison</a></li><li><a href="#">FAQ</a></li></ul></div>
+    <div><p class="footer-col-title">Contact</p><ul class="footer-links"><li><a href="mailto:bonjour@savonew.fr">bonjour@savonew.fr</a></li><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">WhatsApp</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Savonéw — Tous droits réservés</p>
+    <div class="footer-legal"><a href="#">Mentions légales</a><a href="#">CGV</a><a href="#">Confidentialité</a></div>
+  </div>
+</footer>
+
+<!-- ══ MODAL ══ -->
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-top-bar" id="modalBar"></div>
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-grid">
+      <div class="modal-visual" id="modalVisual"></div>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PANIER ══ -->
+<div class="cart-overlay-bg" id="cartBg" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2 class="cart-title">Votre panier</h2>
+    <button class="cart-close" onclick="toggleCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty"><span class="cart-empty-icon">🧼</span><span>Votre panier est vide</span></div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount" id="cartTotal">0,00 €</span>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">Passer commande</button>
+    <p class="cart-note">Livraison offerte dès 45 € · Guadeloupe & France</p>
+  </div>
+</aside>
+
+<div class="notif" id="notif"></div>
+
+<script>
+/* ══════════════════════════════
+   DONNÉES — 11 SAVONS COMPLETS
+══════════════════════════════ */
+const PRODUCTS = [
+  /* ── COLLECTION CLASSIQUE ── */
+  {
+    id:1, emoji:'🟡', collection:'classique',
+    name:'Curcuma & Miel de Fleurs', shortName:'Curcuma & Miel',
+    num:'C·01', tagline:'Anti-taches · Éclat · Peau lumineuse',
+    color:'#D4A820', bg:'#FDFBE8', badge:'Anti-taches', cure:'6 semaines',
+    keywords:['Anti-taches','Éclat','Mixte','Antioxydant'],
+    price:9.90, weight:'80 g',
+    article:{
+      description:`Le curcuma, épice dorée des cuisines antillaises, renferme la curcumine — un puissant antioxydant qui inhibe la mélanogenèse (production de mélanine) et atténue progressivement les hyperpigmentations. Associé au miel de fleurs, hygroscopique naturel qui retient l'humidité dans la peau, ce savon est une formule d'exception pour retrouver un teint unifié et lumineux. L'infusion de lait de coco remplace une partie de l'eau pour enrichir encore la texture.`,
+      bienfaits:[
+        'Curcumine : inhibe la mélanogenèse, atténue taches brunes et hyperpigmentations',
+        'Unifie et illumine le teint en profondeur dès 4 semaines d\'utilisation régulière',
+        'Miel de fleurs : hygroscopique, retient l\'humidité, peau douce et confortable',
+        'Argan + karité : nutrition intense, barrière cutanée renforcée',
+        'Parfum doux et enveloppant d\'orange douce',
+      ],
+      ingredients:[
+        ['Huile d\'olive vierge extra (Olea Europaea)','40 %'],
+        ['Huile de coco vierge (Cocos Nucifera)','25 %'],
+        ['Beurre de karité (Butyrospermum Parkii)','20 %'],
+        ['Huile de ricin (Ricinus Communis)','10 %'],
+        ['Huile d\'argan (Argania Spinosa)','5 %'],
+        ['Curcuma en poudre (Curcuma Longa)','actif colorant'],
+        ['Miel de fleurs (Mel)','actif humectant'],
+        ['Lait de coco (Cocos Nucifera)','base partielle'],
+        ['HE Orange douce (Citrus Sinensis)','parfum'],
+        ['Hydroxyde de sodium (NaOH) — neutralisé','saponification'],
+      ],
+      allergens:'Contient du miel — déconseillé aux personnes allergiques aux produits de la ruche. Peut contenir : Limonène (HE orange). Tenir hors de portée des allergiques aux oléagineux.',
+      usage:[
+        'Mouillez le savon et formez une mousse généreuse entre vos paumes.',
+        'Appliquez sur le visage humide en massages circulaires doux.',
+        'Pour les taches : laissez poser la mousse 3 à 5 minutes sur la zone ciblée avant de rincer — c\'est la clé de l\'efficacité.',
+        'Utilisez matin ET soir pour un résultat optimal sur les hyperpigmentations.',
+        'Rincez à l\'eau tiède. Ne pas frotter avec un gant exfoliant.',
+        'Résultats visibles sur les taches dès 4 à 6 semaines d\'utilisation quotidienne.',
+        'Note : le curcuma peut légèrement teinter les gants de toilette blancs.',
+      ],
+      skin:'Peau normale, mixte, terne, hyperpigmentée, taches de soleil ou de grossesse',
+    }
+  },
+  {
+    id:2, emoji:'⚫', collection:'classique',
+    name:'Charbon Actif & Thé Vert', shortName:'Charbon & Thé Vert',
+    num:'C·02', tagline:'Purifiante · Anti-acné · Pores nets',
+    color:'#2A2A2A', bg:'#F0F0F0', badge:'Anti-acné', cure:'4 semaines',
+    keywords:['Purifiant','Anti-acné','Pores','Peau grasse'],
+    price:9.90, weight:'80 g',
+    article:{
+      description:`Le charbon végétal actif est un adsorbant puissant : sa structure poreuse piège littéralement le sébum, les impuretés et les toxines présents dans les pores. L'infusion de thé vert, riche en EGCG (épigallocatéchine gallate), remplace entièrement l'eau de la formule — elle apporte une dose d'antioxydants directement dans le savon et apaise les rougeurs liées à l'acné. L'argile verte complète la synergie en absorbant l'excès de sébum et en resserrant les pores dilatés. Une formule noire comme la nuit, efficace comme un soin en cabine.`,
+      bienfaits:[
+        'Charbon actif : adsorbe sébum, toxines et impuretés logés dans les pores',
+        'Infusion thé vert : EGCG antioxydant, apaise les rougeurs et l\'inflammation',
+        'Argile verte : resserre les pores, régule la production de sébum',
+        'Tea tree + eucalyptus : antibactériens naturels contre les bactéries acnéiques',
+        'Peau purifiée, matifiée et apaisée dès les premières utilisations',
+      ],
+      ingredients:[
+        ['Huile de coco vierge (Cocos Nucifera)','30 %'],
+        ['Huile d\'olive vierge extra (Olea Europaea)','30 %'],
+        ['Huile de jojoba (Simmondsia Chinensis)','20 %'],
+        ['Huile de chanvre (Cannabis Sativa)','15 %'],
+        ['Huile de ricin (Ricinus Communis)','5 %'],
+        ['Charbon végétal actif (Carbo Vegetalis)','actif adsorbant'],
+        ['Argile verte illite','actif purifiant'],
+        ['Infusion thé vert concentrée (Camellia Sinensis)','base'],
+        ['HE Tea tree (Melaleuca Alternifolia)','actif antibactérien'],
+        ['HE Eucalyptus (Eucalyptus Globulus)','actif + parfum'],
+        ['Hydroxyde de sodium (NaOH) — neutralisé','saponification'],
+      ],
+      allergens:'Peut contenir : Limonène, Eucalyptol (composants naturels des HE). HE eucalyptus déconseillée aux enfants de moins de 7 ans et aux femmes enceintes. Charbon peut tacher les surfaces blanches.',
+      usage:[
+        'Idéal le soir pour éliminer les impuretés de la journée.',
+        'Mouillez visage et mains. Formez une mousse noire abondante.',
+        'Appliquez en insistant sur le nez, front et menton (zone T).',
+        'Laissez poser 2 à 3 minutes — le charbon travaille en contact prolongé.',
+        'Rincez abondamment à l\'eau froide pour resserrer les pores.',
+        'Utiliser 1 à 2 fois par jour selon la tolérance. Pas plus — le charbon peut dessécher si sur-utilisé.',
+        'Suivre d\'une crème légère non comédogène.',
+      ],
+      skin:'Peau grasse, mixte, acnéique, pores dilatés — déconseillé peau très sèche',
+    }
+  },
+  {
+    id:3, emoji:'💜', collection:'classique',
+    name:'Lavande & Flocons d\'Avoine', shortName:'Lavande & Avoine',
+    num:'C·03', tagline:'Apaisante · Peau sensible · Anti-démangeaisons',
+    color:'#8B6B9E', bg:'#F5F0FA', badge:'Peau sensible', cure:'5 semaines',
+    keywords:['Apaisant','Eczéma','Sensible','Enfants'],
+    price:9.90, weight:'80 g',
+    article:{
+      description:`L'avoine colloïdale — flocons d'avoine mixés en poudre ultra-fine — est reconnue cliniquement pour calmer les démangeaisons, réduire l\'inflammation et restaurer la barrière cutanée altérée dans l'eczéma et la dermatite atopique. Ses bêta-glucanes forment un film protecteur invisible sur la peau. La lavande fine AOP, récoltée en altitude, apporte ses propriétés cicatrisantes, calmantes et apaisantes. Associée à l'huile d'amande douce et au karité, cette formule est la plus douce de notre gamme — parfaite pour les peaux réactives, les bébés dès 3 ans et quiconque cherche un savon sans compromis.`,
+      bienfaits:[
+        'Avoine colloïdale : calme démangeaisons et irritations, répare la barrière cutanée',
+        'Cliniquement reconnu dans la prise en charge de l\'eczéma et dermatite atopique',
+        'Lavande fine AOP : cicatrisante, calmante, anti-inflammatoire naturelle',
+        'Amande douce + karité : enveloppant et nourrissant, peau apaisée et confortable',
+        'Parfum naturel et délicat, idéal pour les peaux réactives aux parfums',
+      ],
+      ingredients:[
+        ['Huile d\'olive vierge extra (Olea Europaea)','45 %'],
+        ['Beurre de karité (Butyrospermum Parkii)','25 %'],
+        ['Huile de coco vierge (Cocos Nucifera)','20 %'],
+        ['Huile d\'amande douce (Prunus Amygdalus Dulcis)','10 %'],
+        ['Avoine colloïdale (Avena Sativa) — poudre fine','actif calmant'],
+        ['Fleurs de lavande séchées (Lavandula Angustifolia)','actif + décor'],
+        ['HE Lavande fine AOP (Lavandula Angustifolia)','actif + parfum'],
+        ['Colorant naturel : indigo en poudre','colorant'],
+        ['Hydroxyde de sodium (NaOH) — neutralisé','saponification'],
+      ],
+      allergens:'Contient de l\'avoine (Avena Sativa) — déconseillé en cas d\'allergie au gluten ou à l\'avoine. Contient Linalool, Linalyl Acetate (composants naturels HE lavande). Huile d\'amande douce : traces potentielles d\'amandes (fruits à coque).',
+      usage:[
+        'Convient au visage et au corps. Idéal pour toute la famille.',
+        'Mouillez le savon, faites une mousse douce et crémeuse entre vos mains.',
+        'Appliquez délicatement sur la peau, sans frotter.',
+        'Pour les zones de démangeaisons (eczéma) : laissez la mousse poser 3 à 4 minutes avant de rincer doucement.',
+        'Pour les enfants dès 3 ans : sous surveillance adulte, mousse à la main puis application.',
+        'Rincez à l\'eau tiède (éviter l\'eau trop chaude qui aggrave les démangeaisons).',
+        'Séchez par tamponnements très doux. Appliquer immédiatement après une crème émolliente si besoin.',
+      ],
+      skin:'Peaux sensibles, réactives, eczémateuses, atopiques — Enfants dès 3 ans',
+    }
+  },
+  {
+    id:4, emoji:'🟤', collection:'classique',
+    name:'Marc de Café & Argile Rouge', shortName:'Café & Argile Rouge',
+    num:'C·04', tagline:'Exfoliant corps · Drainant · Tonus',
+    color:'#6B3A1A', bg:'#FAF0E8', badge:'Exfoliant', cure:'4–6 semaines',
+    keywords:['Exfoliant','Corps','Drainant','Cellulite'],
+    price:9.90, weight:'80 g',
+    article:{
+      description:`Le marc de café, séché et intégré dans la pâte à savon, offre un double bénéfice : exfoliation mécanique douce par ses grains et action drainante par la caféine qu\'il contient. La caféine, en se déposant sur la peau lors du massage, stimule la microcirculation et est réputée pour son action sur l\'aspect peau d\'orange. L\'argile rouge kaolinite, riche en minéraux, purifie, tonifie et apporte une couleur terracotta naturelle au savon. Le beurre de cacao referme la formule avec une note gourmande et une action émolliente profonde. Un savon à utiliser sous la douche, en massages fermes et circulaires.`,
+      bienfaits:[
+        'Marc de café : exfoliant mécanique naturel, élimine cellules mortes en douceur',
+        'Caféine : stimule la microcirculation, action drainante et anti-cellulite locale',
+        'Argile rouge : minéraux, tonifie et raffermit la peau',
+        'Beurre de cacao : nourrit et protège après l\'exfoliation',
+        'Peau lisse, réveillée et tonifiée dès la première utilisation',
+      ],
+      ingredients:[
+        ['Huile de coco vierge (Cocos Nucifera)','35 %'],
+        ['Huile d\'olive vierge extra (Olea Europaea)','30 %'],
+        ['Beurre de cacao (Theobroma Cacao)','20 %'],
+        ['Huile de ricin (Ricinus Communis)','10 %'],
+        ['Huile de macadamia (Macadamia Integrifolia)','5 %'],
+        ['Marc de café séché (Coffea Arabica)','exfoliant mécanique'],
+        ['Argile rouge kaolinite','actif minéral + colorant'],
+        ['HE Orange amère (Citrus Aurantium)','parfum'],
+        ['HE Cannelle feuille — max 0,5 % (Cinnamomum Zeylanicum)','parfum'],
+        ['Hydroxyde de sodium (NaOH) — neutralisé','saponification'],
+      ],
+      allergens:'⚠️ HE Cannelle feuille : peut irriter les peaux très sensibles. Contient : Eugenol, Limonène, Cinnamaldéhyde. Tester au poignet avant utilisation. Beurre de cacao présent.',
+      usage:[
+        '⚠️ Savon corps uniquement — éviter le visage et les zones sensibles.',
+        'Sous la douche, sur peau humide. Frottez le savon entre vos mains pour former une mousse chargée en marc.',
+        'Massez le corps en mouvements circulaires fermes : cuisses, fesses, ventre, bras.',
+        'Insistez sur les zones à peau épaisse : genoux, coudes, talons.',
+        'Laissez la mousse agir 3 à 5 minutes pour maximiser l\'effet caféine.',
+        'Rincez à l\'eau tiède. Séchez par tamponnements.',
+        'Utiliser 2 à 3 fois par semaine. Appliquer une huile corporelle en après-soin.',
+      ],
+      skin:'Corps uniquement. Toutes peaux sauf peau hypersensible ou avec plaies ouvertes.',
+    }
+  },
+  {
+    id:5, emoji:'🔵', collection:'classique',
+    name:'Lait de Chèvre & Miel d\'Acacia', shortName:'Chèvre & Miel',
+    num:'C·05', tagline:'Ultra-douce · Peau très sèche · Bébés',
+    color:'#6B8B5A', bg:'#F0F5EC', badge:'Ultra-douce', cure:'6 semaines',
+    keywords:['Peau sèche','Bébé','Hydratant','Douceur'],
+    price:9.90, weight:'80 g',
+    article:{
+      description:`Le lait de chèvre est un actif de légende en cosmétique artisanal : son pH naturellement proche de celui de la peau, ses acides aminés, ses protéines et sa richesse en vitamines A, B, C et D en font un soin exceptionnel. Dans ce savon, la soude caustique est versée directement sur le lait de chèvre CONGELÉ — technique essentielle pour éviter la surchauffe des protéines (qui causerait une coloration orange disgracieuse et détruirait les nutriments). Le miel d\'acacia, l\'un des miels les plus doux et les plus clairs, complète la formule avec ses propriétés humectantes et antiseptiques douces. Résultat : un savon d\'une douceur soyeuse, adapté aux peaux les plus fragiles, aux nourrissons dès 6 mois et aux peaux atopiques.`,
+      bienfaits:[
+        'Lait de chèvre : protéines, AHA naturels doux, vitamines — nutrition complète',
+        'pH proche de la peau : respecte le film hydrolipidique naturel',
+        'Miel d\'acacia : humectant, légèrement antiseptique, peau douce et protégée',
+        'Glycérine naturelle abondante : hydratation durable dans les couches supérieures',
+        'Texture soyeuse unique, mousse crémeuse et enveloppante',
+      ],
+      ingredients:[
+        ['Huile d\'olive vierge extra (Olea Europaea)','40 %'],
+        ['Beurre de karité (Butyrospermum Parkii)','25 %'],
+        ['Huile de coco vierge (Cocos Nucifera)','20 %'],
+        ['Huile d\'avocat (Persea Gratissima)','10 %'],
+        ['Huile de ricin (Ricinus Communis)','5 %'],
+        ['Lait de chèvre frais congelé (Lac Caprae)','base — remplace 100 % de l\'eau'],
+        ['Miel d\'acacia (Mel)','actif humectant'],
+        ['HE Vanille oleorésine (Vanilla Planifolia)','parfum'],
+        ['HE Bergamote sans bergaptène (Citrus Bergamia)','parfum'],
+        ['Hydroxyde de sodium (NaOH) — neutralisé','saponification'],
+      ],
+      allergens:'Contient des protéines de lait de chèvre — déconseillé en cas d\'allergie aux protéines de lait. Contient du miel. HE bergamote sans bergaptène (non photosensibilisant). Peut contenir : Linalool, Limonène.',
+      usage:[
+        'Visage, corps et mains. Idéal bébés dès 6 mois sous surveillance adulte.',
+        'Mouillez le savon, faites une mousse crémeuse et abondante.',
+        'Appliquez en mouvements doux sur tout le corps ou le visage.',
+        'Pour les peaux très sèches : laissez la mousse 2 à 3 minutes avant de rincer — les protéines du lait ont le temps de pénétrer.',
+        'Pour bébés : utiliser en dernier à la douche pour un soin tout doux.',
+        'Rincez à l\'eau tiède. Séchez en tamponnant, jamais en frottant.',
+        'Idéal en complémentarité avec une huile de karité en après-bain.',
+      ],
+      skin:'Peaux très sèches, sensibles, atopiques, bébés dès 6 mois, peaux matures',
+    }
+  },
+  {
+    id:6, emoji:'🟫', collection:'classique',
+    name:'Rhassoul & Huile d\'Argan', shortName:'Rhassoul & Argan',
+    num:'C·06', tagline:'Shampoing solide · Cheveux équilibrés · Brillance',
+    color:'#8B6B3A', bg:'#FAF4E8', badge:'Shampoing solide', cure:'6 semaines',
+    keywords:['Shampoing','Cheveux gras','Équilibrant','Brillance'],
+    price:10.90, weight:'80 g',
+    article:{
+      description:`Ce savon shampoing solide est une alternative naturelle et durable aux shampoings liquides conventionnels. Le rhassoul, argile volcanique du Maroc utilisée depuis des siècles dans les hammams, absorbe les impuretés et l\'excès de sébum du cuir chevelu sans l\'agresser. L\'huile d\'argan — "or liquide" marocain — nourrit et fait briller les longueurs sans les alourdir. Le surgras est volontairement réduit à 3 % (contre 5-6 % pour les savons corps) : indispensable pour un shampoing efficace qui nettoie sans laisser de film gras. Les protéines de soie gainent chaque cheveu et apportent une douceur incomparable. Cure de 6 semaines IMPÉRATIVE avant utilisation.`,
+      bienfaits:[
+        'Rhassoul : absorbe sébum et impuretés du cuir chevelu, nettoie en douceur',
+        'Argan : nourrit les longueurs, apporte brillance et légèreté sans alourdir',
+        'Protéines de soie : gainent chaque cheveu, lissent les écailles, douceur extraordinaire',
+        'Surgras à 3 % : shampoing efficace sans résidu, cheveux propres et légers',
+        'Romarin : stimule la circulation du cuir chevelu, pousse favorisée',
+      ],
+      ingredients:[
+        ['Huile de coco vierge (Cocos Nucifera)','40 %'],
+        ['Huile d\'argan (Argania Spinosa)','25 %'],
+        ['Huile d\'olive vierge extra (Olea Europaea)','20 %'],
+        ['Huile de ricin (Ricinus Communis)','10 %'],
+        ['Beurre de karité (Butyrospermum Parkii)','5 %'],
+        ['Rhassoul en poudre (Lava Clay)','actif purifiant'],
+        ['Protéines de soie hydrolysées (Hydrolyzed Silk)','actif gainant'],
+        ['HE Ylang-ylang (Cananga Odorata)','parfum'],
+        ['HE Romarin ct. camphre (Rosmarinus Officinalis)','actif stimulant'],
+        ['HE Cèdre Atlas (Cedrus Atlantica)','parfum fixatif'],
+        ['Hydroxyde de sodium (NaOH) — neutralisé','saponification'],
+      ],
+      allergens:'HE Romarin déconseillée : femmes enceintes, personnes épileptiques, enfants < 7 ans. Contient : Linalool, Benzyl Benzoate, Geraniol, Limonène. Période de transition cheveux : 2 à 4 semaines si habituée aux shampoings conventionnels.',
+      usage:[
+        'Cheveux uniquement. Ne pas utiliser comme savon corps.',
+        'Cheveux bien mouillés. Frottez le savon directement sur le cuir chevelu ou faites mousser entre les mains.',
+        'Massez le cuir chevelu avec le bout des doigts pendant 2 à 3 minutes.',
+        'Faites glisser la mousse sur les longueurs sans frotter.',
+        'Rincez abondamment et longuement à l\'eau tiède (le rinçage est crucial).',
+        'Un rinçage au vinaigre de cidre dilué (1 c.s. pour 500 ml d\'eau) améliore le brillant et facilite le démêlage.',
+        '⚠️ Période de transition de 2 à 4 semaines : vos cheveux s\'adaptent, ils peuvent paraître lourds au début. Persévérez !',
+      ],
+      skin:'Tous types de cheveux — particulièrement cheveux gras, cuir chevelu qui démange',
+    }
+  },
+
+  /* ── COLLECTION GWADLOUP ── */
+  {
+    id:7, emoji:'🥭', collection:'gwadloup',
+    name:'Mangue Julie & Hibiscus', shortName:'Mangue & Hibiscus',
+    num:'G·01', tagline:'Éclat du teint · Taches estompées · Peau lumineuse',
+    color:'#C8783A', bg:'#FDF4E8', badge:'Best-seller', cure:'6 semaines',
+    keywords:['Anti-taches','Éclat','Mixte','Anti-âge'],
+    price:9.90, weight:'80 g',
+    article:{
+      description:`Né de la mangue Julie — fierté des jardins guadeloupéens — et des pétales séchés d\'hibiscus rouge, ce savon est notre formule phare de la Collection Gwadloup contre les taches et le teint terne. La mangue apporte une concentration exceptionnelle en bêta-carotène, vitamines A, C et E qui stimulent le renouvellement cellulaire. L\'infusion d\'hibiscus rouge, riche en acides alpha-hydroxy (AHA) naturels, dissout doucement les cellules mortes et atténue les hyperpigmentations. Le beurre de karité et l\'huile d\'argan complètent la formule avec une action profondément nourrissante.`,
+      bienfaits:[
+        'Mangue Julie : vitamines A, C, E et bêta-carotène — stimulation du renouvellement cellulaire',
+        'Infusion hibiscus : AHA naturels doux, unification du teint, éclat retrouvé',
+        'Atténue progressivement les taches brunes et hyperpigmentations',
+        'Karité + argan : nutrition profonde, barrière cutanée renforcée',
+        'Parfum naturel tropical d\'ylang-ylang et d\'orange douce',
+      ],
+      ingredients:[
+        ['Huile d\'olive vierge extra (Olea Europaea)','40 %'],
+        ['Huile de coco vierge locale (Cocos Nucifera)','25 %'],
+        ['Beurre de karité (Butyrospermum Parkii)','20 %'],
+        ['Huile de ricin (Ricinus Communis)','10 %'],
+        ['Huile d\'argan (Argania Spinosa)','5 %'],
+        ['Purée de mangue Julie locale','actif'],
+        ['Infusion fleurs d\'hibiscus (Hibiscus Sabdariffa)','base'],
+        ['Poudre d\'hibiscus séché','colorant naturel'],
+        ['HE Ylang-ylang (Cananga Odorata)','parfum'],
+        ['HE Orange douce (Citrus Sinensis)','parfum'],
+        ['Hydroxyde de sodium (NaOH) — neutralisé','saponification'],
+      ],
+      allergens:'Peut contenir : Linalool, Benzyl Benzoate, Geraniol, Limonène (composants naturels HE). Tenir hors de portée des personnes allergiques aux fruits à noyau.',
+      usage:[
+        'Mouillez le savon et vos mains. Faites mousser entre vos paumes.',
+        'Appliquez sur le visage mouillé en massages circulaires doux.',
+        'Pour les taches : laissez poser la mousse 3 à 5 minutes sur la zone ciblée avant de rincer. À faire matin ET soir.',
+        'Pour le corps : appliquez sur peau humide, laissez agir 1 à 2 minutes.',
+        'Rincez à l\'eau tiède. Éviter les gants exfoliants — le savon se suffit.',
+        'Laisser sécher le savon sur porte-savon entre deux utilisations.',
+        'Résultats visibles sur les taches après 4 à 6 semaines d\'utilisation régulière.',
+      ],
+      skin:'Peau normale à mixte, terne, hyperpigmentée, taches de soleil ou de grossesse',
+    }
+  },
+  {
+    id:8, emoji:'🍒', collection:'gwadloup',
+    name:'Groseille-Pays & Aloès', shortName:'Groseille & Aloès',
+    num:'G·02', tagline:'Vitamine C · Fermeté · Fraîcheur acidulée',
+    color:'#A83248', bg:'#FDF0F3', badge:'Antioxydant', cure:'5 semaines',
+    keywords:['Vitamine C','Fermeté','Anti-âge','Tonifiant'],
+    price:9.90, weight:'80 g',
+    article:{
+      description:`La groseille-pays (Phyllanthus acidus) est l\'un des fruits les plus riches en vitamine C de la planète — jusqu\'à 30 fois plus que l\'orange. Trésor caché des jardins guadeloupéens. Associée au gel d\'aloès vera fraîchement extrait de feuilles locales, cette formule offre une synergie antioxydante et hydratante puissante. L\'acide ascorbique naturel de la groseille stimule la synthèse de collagène, affine le grain de peau et prévient le vieillissement cutané.`,
+      bienfaits:[
+        'Groseille-pays : vitamine C x30 vs orange — stimule la synthèse de collagène',
+        'Aloès vera local : hydratation profonde, apaise irritations et rougeurs',
+        'Affermit et tonifie la peau, réduit le relâchement cutané',
+        'Antioxydant puissant contre les radicaux libres et le photo-vieillissement',
+        'Resserre les pores et affine le grain de peau en surface',
+      ],
+      ingredients:[
+        ['Huile de coco vierge (Cocos Nucifera)','35 %'],
+        ['Huile d\'olive vierge extra (Olea Europaea)','30 %'],
+        ['Beurre de karité (Butyrospermum Parkii)','20 %'],
+        ['Huile d\'argan (Argania Spinosa)','10 %'],
+        ['Huile de ricin (Ricinus Communis)','5 %'],
+        ['Jus de groseille-pays locale (Phyllanthus Acidus)','actif'],
+        ['Gel d\'aloès vera frais local (Aloe Barbadensis)','base partielle'],
+        ['Poudre de groseille déshydratée','colorant + actif'],
+        ['Argile blanche kaolin','purifiant doux'],
+        ['HE Citron vert (Citrus Aurantifolia)','parfum'],
+        ['HE Vétiver des Antilles (Vetiveria Zizanioides)','parfum'],
+        ['Hydroxyde de sodium (NaOH) — neutralisé','saponification'],
+      ],
+      allergens:'Peut contenir : Limonène, Citral. HE citron vert photosensibilisant — éviter exposition au soleil dans l\'heure suivant l\'utilisation en journée.',
+      usage:[
+        'Mouillez le savon, formez une mousse entre vos mains.',
+        'Appliquez sur visage ou corps, massez en cercles.',
+        'Pour la fermeté : laissez la mousse 2 à 3 minutes, tapotez, rincez.',
+        'En soin anti-âge : utiliser matin et soir en cure de 4 semaines minimum.',
+        'Éviter le contour des yeux. Rincer abondamment.',
+        'Résultats sur la fermeté et l\'éclat dès 4 à 6 semaines.',
+      ],
+      skin:'Peau normale, combinée, relâchée, mature — toute peau sauf hypersensible',
+    }
+  },
+  {
+    id:9, emoji:'🥥', collection:'gwadloup',
+    name:'Lait de Coco & Vétiver', shortName:'Coco & Vétiver',
+    num:'G·03', tagline:'Peau sèche · Nourrissant profond · Boisé',
+    color:'#4A7A50', bg:'#EDF5EE', badge:'Nourrissant', cure:'6 semaines',
+    keywords:['Peau sèche','Hydratant','Corps','Boisé'],
+    price:9.90, weight:'80 g',
+    article:{
+      description:`Ce savon du quotidien est une ode au coco guadeloupéen. Le lait de coco frais pressé artisanalement à partir de noix locales remplace entièrement l\'eau dans la formule. Riche en acides gras, en protéines et en laurine, il nourrit et protège la barrière cutanée en profondeur. Le vétiver des Antilles — racine précieuse au parfum boisé et terreux — apporte une note olfactive unique, signature de cet archipel.`,
+      bienfaits:[
+        '100 % lait de coco frais local : nutrition et hydratation exceptionnelles',
+        'Barrière cutanée renforcée : idéal peaux sèches à très sèches',
+        'Glycérine naturelle produite lors de la saponification',
+        'Vétiver des Antilles : note boisée apaisante et relaxante',
+        'Peau douce, veloutée et confortable dès la première utilisation',
+      ],
+      ingredients:[
+        ['Huile de coco vierge pressée localement (Cocos Nucifera)','40 %'],
+        ['Beurre de karité (Butyrospermum Parkii)','25 %'],
+        ['Huile d\'olive vierge extra (Olea Europaea)','20 %'],
+        ['Huile de ricin (Ricinus Communis)','10 %'],
+        ['Beurre de cacao (Theobroma Cacao)','5 %'],
+        ['Lait de coco frais local — remplace l\'eau','base'],
+        ['Poudre de coco râpé','exfoliant doux'],
+        ['HE Vétiver (Vetiveria Zizanioides)','parfum'],
+        ['Fragrance naturelle coco','parfum'],
+        ['Hydroxyde de sodium (NaOH) — neutralisé','saponification'],
+      ],
+      allergens:'Contient des dérivés de noix de coco et beurre de cacao. Tenir hors de portée des allergiques aux fruits à coque.',
+      usage:[
+        'Idéal sous la douche, matin et/ou soir.',
+        'Faites mousser sur les mains ou un gant doux.',
+        'Appliquez sur tout le corps avec des gestes amples.',
+        'Peaux très sèches : laissez 2 à 3 minutes sur zones tendues avant de rincer.',
+        'Convient au visage pour peaux sèches et normales. Enfants dès 3 ans.',
+        'Rincez à l\'eau tiède. Séchez par tamponnements.',
+      ],
+      skin:'Peaux sèches à très sèches, sensibles — Enfants dès 3 ans',
+    }
+  },
+  {
+    id:10, emoji:'🍌', collection:'gwadloup',
+    name:'Banane Verte & Beurre de Cacao', shortName:'Banane & Cacao',
+    num:'G·04', tagline:'Réparateur · Gourmand · Confort total',
+    color:'#9A8230', bg:'#FDFBEA', badge:'Réparateur', cure:'5 semaines',
+    keywords:['Réparateur','Peau abîmée','Corps','Gourmand'],
+    price:9.90, weight:'80 g',
+    article:{
+      description:`La banane plantain verte, incontournable des marchés guadeloupéens, renferme amidon résistant, tanins adoucissants, potassium et vitamines B6. Cuite vapeur et mixée en purée fine, elle crée un film protecteur naturel sur la peau. Le beurre de cacao au parfum chocolaté envoûtant renforce la barrière cutanée. Le miel de canne local booste la mousse et adoucit. Un savon profondément réconfortant pour peaux fatiguées.`,
+      bienfaits:[
+        'Amidon de banane verte : film protecteur naturel, peau comme de la soie',
+        'Beurre de cacao : verrou lipidique anti-déshydratation, réparateur profond',
+        'Miel de canne : hygroscopique, retient l\'humidité durablement',
+        'Potassium et vitamines B : nutrition cellulaire, peau revitalisée',
+        'Parfum naturel gourmand cacao-vanille, sensation de bien-être immédiate',
+      ],
+      ingredients:[
+        ['Beurre de cacao (Theobroma Cacao)','30 %'],
+        ['Huile de coco vierge (Cocos Nucifera)','30 %'],
+        ['Huile d\'olive vierge extra (Olea Europaea)','25 %'],
+        ['Huile de ricin (Ricinus Communis)','10 %'],
+        ['Huile de tournesol (Helianthus Annuus)','5 %'],
+        ['Purée de banane plantain verte (Musa Paradisiaca)','actif'],
+        ['Poudre d\'écorce de banane séchée','actif'],
+        ['Miel de canne local','actif humectant'],
+        ['HE Vanille macérât (Vanilla Planifolia)','parfum'],
+        ['HE Patchouli (Pogostemon Cablin)','parfum fixatif'],
+        ['Hydroxyde de sodium (NaOH) — neutralisé','saponification'],
+      ],
+      allergens:'Contient du miel (produit de la ruche). Beurre de cacao et huile de coco présents.',
+      usage:[
+        'Corps et mains, matin et soir.',
+        'Faites mousser sur vos mains ou un gant doux.',
+        'Appliquez sur tout le corps, insistez sur zones abîmées, coudes et talons.',
+        'Laissez la mousse agir 2 à 3 minutes — sentez le parfum cacao-vanille.',
+        'Rincez à l\'eau tiède. Séchez délicatement.',
+        'Excellent comme savon à barbe pour peaux sensibles.',
+      ],
+      skin:'Peaux abîmées, sèches, stressées — toutes peaux y compris normales',
+    }
+  },
+  {
+    id:11, emoji:'🍈', collection:'gwadloup',
+    name:'Cannelle des Antilles & Papaye', shortName:'Cannelle & Papaye',
+    num:'G·05', tagline:'Exfoliant enzymatique · Corps · Renouvellement',
+    color:'#B84E28', bg:'#FDF3EE', badge:'Exfoliant', cure:'6 semaines',
+    keywords:['Exfoliant','Enzymatique','Corps','Renouvellement'],
+    price:9.90, weight:'80 g',
+    article:{
+      description:`Ce savon est un soin de renouvellement cellulaire double action : enzymatique et mécanique. La papaye locale contient de la papaïne, enzyme protéolytique qui dissout les cellules mortes sans agresser la peau — là où les gommages grattent, la papaïne dissout. Les graines de papaye séchées moulues apportent l\'exfoliation mécanique douce. La cannelle des Antilles stimule la microcirculation et apporte chaleur et couleur à la peau.`,
+      bienfaits:[
+        'Papaïne : exfoliant enzymatique doux, dissout cellules mortes sans agression',
+        'Graines de papaye : exfoliation mécanique douce naturelle',
+        'Cannelle des Antilles : stimule microcirculation, teint réchauffé et lumineux',
+        'Peau renouvelée, texture affinée, grain de peau unifié',
+        'Gingembre et orange : synergie tonifiante, effet bonne mine immédiat',
+      ],
+      ingredients:[
+        ['Huile de coco vierge (Cocos Nucifera)','35 %'],
+        ['Huile d\'olive vierge extra (Olea Europaea)','30 %'],
+        ['Beurre de karité (Butyrospermum Parkii)','20 %'],
+        ['Huile de macadamia (Macadamia Integrifolia)','10 %'],
+        ['Huile de ricin (Ricinus Communis)','5 %'],
+        ['Purée de papaye mûre locale (Carica Papaya)','actif enzymatique'],
+        ['Graines de papaye moulues (Carica Papaya)','exfoliant mécanique'],
+        ['Cannelle des Antilles (Cinnamomum Verum)','actif stimulant'],
+        ['Argile rouge kaolinite','colorant + purifiant'],
+        ['HE Cannelle feuille — max 0,5 % (Cinnamomum Zeylanicum)','parfum'],
+        ['HE Gingembre (Zingiber Officinale)','parfum'],
+        ['HE Orange douce (Citrus Sinensis)','parfum'],
+        ['Hydroxyde de sodium (NaOH) — neutralisé','saponification'],
+      ],
+      allergens:'⚠️ Contient HE de cannelle feuille : irritant potentiel sur peau très sensible — tester au poignet avant usage. Contient : Eugenol, Cinnamaldéhyde. Déconseillé sur le visage.',
+      usage:[
+        '⚠️ Corps uniquement — ne pas utiliser sur le visage ni zones sensibles.',
+        'Peau humide. Formez une mousse entre vos mains.',
+        'Massez en mouvements circulaires fermes sur le corps.',
+        'Laissez agir 3 à 5 minutes avant de rincer.',
+        'Idéal genoux, coudes, pieds, cuisses. 2 à 3 fois par semaine max.',
+        'Rincez abondamment. Appliquer une huile en après-soin.',
+      ],
+      skin:'Corps uniquement. Toutes peaux sauf hypersensibles ou allergiques aux épices.',
+    }
+  }
+];
+
+/* ══════════════════
+   PANIER
+══════════════════ */
+let cart=[];
+const getTotal=()=>cart.reduce((s,i)=>s+i.price*i.qty,0);
+const getCount=()=>cart.reduce((s,i)=>s+i.qty,0);
+
+function updateCartUI(){
+  document.getElementById('cartCount').textContent=getCount();
+  document.getElementById('cartTotal').textContent=getTotal().toFixed(2).replace('.',',')+' €';
+  renderCartItems();
+}
+
+function renderCartItems(){
+  const el=document.getElementById('cartItems');
+  if(!cart.length){el.innerHTML='<div class="cart-empty"><span class="cart-empty-icon">🧼</span><span>Votre panier est vide</span></div>';return;}
+  el.innerHTML=cart.map(i=>`
+    <div class="cart-item">
+      <span class="cart-item-emoji">${i.emoji}</span>
+      <div class="cart-item-info">
+        <p class="cart-item-name">${i.shortName}</p>
+        <p class="cart-item-price">${i.price.toFixed(2).replace('.',',')} € · ${i.weight}</p>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button>
+          <span class="qty-num">${i.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+          <button class="cart-item-remove" onclick="removeItem(${i.id})">Supprimer</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function addToCart(id){
+  const p=PRODUCTS.find(x=>x.id===id);
+  const ex=cart.find(x=>x.id===id);
+  if(ex)ex.qty++;
+  else cart.push({id,emoji:p.emoji,shortName:p.shortName,price:p.price,weight:p.weight,qty:1});
+  updateCartUI();
+  showNotif(`${p.shortName} ajouté au panier`);
+}
+function changeQty(id,d){const i=cart.find(x=>x.id===id);if(!i)return;i.qty+=d;if(i.qty<=0)cart=cart.filter(x=>x.id!==id);updateCartUI()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCartUI()}
+function toggleCart(){document.getElementById('cartSidebar').classList.toggle('open');document.getElementById('cartBg').classList.toggle('open')}
+
+function checkout(){
+  if(!cart.length){showNotif('Votre panier est vide !');return;}
+  const lines=cart.map(i=>`${i.shortName} x${i.qty} = ${(i.price*i.qty).toFixed(2)}€`).join('\n');
+  const subj=encodeURIComponent('Commande Savonéw — '+new Date().toLocaleDateString('fr-FR'));
+  const body=encodeURIComponent(`Bonjour,\n\nJe souhaite commander :\n\n${lines}\n\nTotal : ${getTotal().toFixed(2)} €\n\nMon adresse de livraison :\n[À compléter]\n\nMerci !`);
+  window.location.href=`mailto:bonjour@savonew.fr?subject=${subj}&body=${body}`;
+  showNotif('Email de commande ouvert !');
+}
+
+/* ══════════════════
+   NOTIFICATIONS
+══════════════════ */
+function showNotif(msg){
+  const el=document.getElementById('notif');
+  el.textContent=msg;el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2600);
+}
+
+/* ══════════════════
+   MODAL
+══════════════════ */
+function openModal(id){
+  const p=PRODUCTS.find(x=>x.id===id),a=p.article;
+  document.getElementById('modalBar').style.background=p.color;
+  document.getElementById('modalVisual').style.background=p.bg;
+  document.getElementById('modalVisual').textContent=p.emoji;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  document.getElementById('modalContent').innerHTML=`
+    <p class="modal-num">${p.num} · ${p.collection==='gwadloup'?'Collection Gwadloup':'Collection Classique'}</p>
+    <h2 class="modal-name">${p.name}</h2>
+    <p class="modal-tagline">${p.tagline}</p>
+    <p class="modal-st">Description</p>
+    <p class="modal-text">${a.description}</p>
+    <p class="modal-st">Bienfaits</p>
+    ${a.bienfaits.map(b=>`<p class="modal-text" style="display:flex;gap:10px"><span style="color:var(--gold);flex-shrink:0">✦</span>${b}</p>`).join('')}
+    <p class="modal-st">Ingrédients INCI</p>
+    <ul class="modal-ing-list">${a.ingredients.map(([n,q])=>`<li>${n}<span>${q}</span></li>`).join('')}</ul>
+    <div class="allergen-box"><strong>⚠️ Allergènes</strong>${a.allergens}</div>
+    <p class="modal-st">Mode d'utilisation</p>
+    <ol class="usage-steps">${a.usage.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <p class="modal-text" style="font-size:.68rem;margin-top:10px"><strong>Peau recommandée :</strong> ${a.skin}</p>
+    <p class="modal-text" style="font-size:.68rem"><strong>Cure :</strong> ${p.cure} minimum</p>
+    <div class="modal-price-row">
+      <div class="modal-price">${p.price.toFixed(2).replace('.',',')} €<small>${p.weight} · Fait en Guadeloupe</small></div>
+      <button class="btn-add" onclick="addToCart(${p.id});closeModal()">Ajouter au panier</button>
+    </div>`;
+}
+function closeModal(){document.getElementById('overlay').classList.remove('open');document.body.style.overflow=''}
+function handleOverlayClick(e){if(e.target===document.getElementById('overlay'))closeModal()}
+
+/* ══════════════════
+   FILTRE COLLECTIONS
+══════════════════ */
+let currentFilter='all';
+function filterProducts(col,btn){
+  currentFilter=col;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts();
+}
+
+/* ══════════════════
+   RENDER PRODUITS
+══════════════════ */
+function renderProducts(){
+  const list=currentFilter==='all'?PRODUCTS:PRODUCTS.filter(p=>p.collection===currentFilter);
+  document.getElementById('productsGrid').innerHTML=list.map(p=>`
+    <div class="product-card" onclick="openModal(${p.id})">
+      <div class="product-visual" style="background:${p.bg}">
+        <div class="product-bar" style="background:${p.color}"></div>
+        <span class="product-emoji">${p.emoji}</span>
+        <span class="product-badge">${p.badge}</span>
+        <span class="product-collection-tag">${p.collection==='gwadloup'?'Gwadloup':'Classique'}</span>
+      </div>
+      <div class="product-info">
+        <p class="product-num">${p.num}</p>
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-tagline">${p.tagline}</p>
+        <div class="product-keywords">${p.keywords.map(k=>`<span class="kw">${k}</span>`).join('')}</div>
+        <div class="product-bottom">
+          <div class="product-price">${p.price.toFixed(2).replace('.',',')} €<small> · ${p.weight}</small></div>
+          <button class="btn-add" onclick="event.stopPropagation();addToCart(${p.id})">+ Panier</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function subscribeNewsletter(btn){btn.textContent='✓ Inscrit !';btn.style.background='#4A7A50';setTimeout(()=>{btn.textContent='S\'abonner';btn.style.background=''},3000)}
+
+renderProducts();updateCartUI();
+</script>
+</body>
+</html>
